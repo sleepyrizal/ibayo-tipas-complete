@@ -542,3 +542,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+const residentLogoutBtn = document.getElementById('resident-logout-btn');
+  if (residentLogoutBtn) {
+    residentLogoutBtn.addEventListener('click', async () => {
+      sessionStorage.removeItem('residentLoggedIn');
+      const db = getDb();
+      if (db?.auth?.signOut) {
+        await db.auth.signOut();
+      }
+      window.location.replace('residents.html');
+    });
+  }
