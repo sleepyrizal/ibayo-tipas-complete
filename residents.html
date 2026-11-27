@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="tl" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barangay Residents Portal — Barangay Ibayo-Tipas</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          leaf: { DEFAULT: '#143d2c', dark: '#0c281d', light: '#1e533c' },
+          primary: { DEFAULT: '#1f6a4e', foreground: '#f8faf8', hover: '#17543d' },
+          sun: { DEFAULT: '#f59e0b', foreground: '#3b1d03', hover: '#d97706' },
+          background: '#f7faf8', foreground: '#1c2822', card: '#ffffff',
+          secondary: { DEFAULT: '#e8f1eb', foreground: '#1c4b37' },
+          muted: { DEFAULT: '#edf3ef', foreground: '#526b5e' },
+          border: '#dce3de'
+        },
+        fontFamily: {
+          heading: ['"Bricolage Grotesque"', 'sans-serif'],
+          sans: ['"Public Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+        }
+      } }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="min-h-full font-sans antialiased text-foreground bg-leaf-dark">
+
+  <!-- Background: barangay seal -->
+  <img src="assets/logo.png" alt="" aria-hidden="true"
+       class="pointer-events-none select-none fixed top-1/2 left-1/2 lg:left-[62%] -translate-x-1/2 -translate-y-1/2 w-[135vmin] max-w-none opacity-[0.13] object-contain">
+  <div class="pointer-events-none fixed inset-0 bg-gradient-to-r from-leaf-dark via-leaf-dark/80 to-leaf/60"></div>
+
+  <div class="relative min-h-screen flex flex-col lg:flex-row">
+
+    <!-- ============ LEFT: EMERGENCY CONTACTS (no login needed) ============ -->
+    <aside class="order-2 lg:order-1 lg:w-[26rem] xl:w-[30rem] shrink-0 px-6 py-8 sm:px-10 lg:py-12 text-primary-foreground lg:border-r lg:border-white/10">
+      <div class="max-w-md mx-auto lg:mx-0">
+        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold leading-tight">Emergency contacts</h2>
+        <p class="mt-1.5 text-xs sm:text-sm text-primary-foreground/75">Para sa agarang tulong, tumawag agad. Hindi kailangan ng login.</p>
+
+        <ul class="mt-6 space-y-3">
+          <li>
+            <a href="tel:09627438455" class="flex items-center gap-4 rounded-2xl bg-red-500/90 hover:bg-red-500 px-4 py-4 shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              <span class="size-11 shrink-0 rounded-full bg-white/20 flex items-center justify-center"><i data-lucide="ambulance" class="w-5 h-5"></i></span>
+              <span class="min-w-0">
+                <span class="block text-xs font-semibold text-white/85">Medic and ambulance, 24/7</span>
+                <span class="block font-heading text-xl font-extrabold tracking-wide">0962 743 8455</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="tel:09189620231" class="flex items-center gap-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-3.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sun">
+              <span class="size-10 shrink-0 rounded-full bg-sun/20 text-sun flex items-center justify-center"><i data-lucide="shield-alert" class="w-5 h-5"></i></span>
+              <span class="min-w-0">
+                <span class="block text-xs text-primary-foreground/75">Barangay Hall and BPSO</span>
+                <span class="block font-bold text-base">0918 962 0231</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="tel:09617340886" class="flex items-center gap-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-3.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sun">
+              <span class="size-10 shrink-0 rounded-full bg-sun/20 text-sun flex items-center justify-center"><i data-lucide="heart-pulse" class="w-5 h-5"></i></span>
+              <span class="min-w-0">
+                <span class="block text-xs text-primary-foreground/75">Health Center</span>
+                <span class="block font-bold text-base">0961 734 0886</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <div class="flex items-center gap-4 rounded-2xl bg-white/10 border border-white/15 px-4 py-3.5">
+              <span class="size-10 shrink-0 rounded-full bg-sun/20 text-sun flex items-center justify-center"><i data-lucide="radio-tower" class="w-5 h-5"></i></span>
+              <span class="min-w-0">
+                <span class="block text-xs text-primary-foreground/75">Taguig Command Center</span>
+                <span class="block font-bold text-base">(02) 8789-3200</span>
+              </span>
+            </div>
+          </li>
+          <li>
+            <a href="tel:+63285259348" class="flex items-center gap-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-3.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sun">
+              <span class="size-10 shrink-0 rounded-full bg-sun/20 text-sun flex items-center justify-center"><i data-lucide="phone" class="w-5 h-5"></i></span>
+              <span class="min-w-0">
+                <span class="block text-xs text-primary-foreground/75">Barangay office landline</span>
+                <span class="block font-bold text-base">(02) 8525-9348</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="mt-6 flex items-start gap-2 text-xs text-primary-foreground/70">
+          <i data-lucide="clock" class="w-4 h-4 shrink-0 text-sun mt-px"></i>
+          <span>Oras ng tanggapan: Lunes hanggang Biyernes, 7:00 AM hanggang 4:00 PM</span>
+        </p>
+      </div>
+    </aside>
+
+    <!-- ============ RIGHT: RESIDENTS PORTAL (log in / sign up) ============ -->
+    <main class="order-1 lg:order-2 flex-1 flex items-center justify-center p-4 sm:p-8">
+      <div class="bg-card/95 backdrop-blur-sm w-full max-w-md rounded-2xl shadow-2xl border border-border p-7 sm:p-8 space-y-5">
+
+        <div class="text-center space-y-2">
+          <img src="assets/logo.png" alt="Barangay Ibayo-Tipas Official Seal" class="size-16 mx-auto rounded-full object-contain shadow-md bg-white p-1 border border-border">
+          <h1 class="text-2xl font-black text-foreground tracking-tight font-heading">Barangay Residents Portal</h1>
+          <p class="text-xs text-muted-foreground">Barangay Ibayo-Tipas, Taguig City</p>
+        </div>
+
+        <!-- Tabs -->
+        <div role="tablist" aria-label="Log in o Sign up" class="grid grid-cols-2 gap-1 p-1 rounded-full bg-secondary text-xs font-bold">
+          <button role="tab" id="tab-login" aria-selected="true" aria-controls="panel-login" type="button"
+                  class="py-2 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Log in</button>
+          <button role="tab" id="tab-signup" aria-selected="false" aria-controls="panel-signup" type="button"
+                  class="py-2 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Sign up</button>
+        </div>
+
+        <!-- Message area -->
+        <div id="portal-msg" role="alert" class="hidden p-3 rounded-xl border text-xs font-semibold flex items-start gap-2">
+          <i data-lucide="info" class="w-4 h-4 shrink-0 mt-px"></i>
+          <span></span>
+        </div>
+
+        <!-- LOG IN -->
+        <form id="panel-login" role="tabpanel" aria-labelledby="tab-login" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-xs font-bold text-foreground mb-1">Email</label>
+            <input type="email" id="login-email" required autocomplete="username" placeholder="juan@email.com"
+                   class="w-full bg-background border border-border rounded-xl px-3.5 py-2.5 text-xs font-semibold focus:bg-white focus:ring-2 focus:ring-primary focus:outline-none">
+          </div>
+          <div>
+            <label for="login-password" class="block text-xs font-bold text-foreground mb-1">Password</label>
+            <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••"
+                   class="w-full bg-background border border-border rounded-xl px-3.5 py-2.5 text-xs font-mono tracking-widest focus:bg-white focus:ring-2 focus:ring-primary focus:outline-none">
+          </div>
+          <button type="submit" class="w-full rounded-full bg-sun hover:bg-sun-hover text-sun-foreground font-bold py-3 text-xs shadow-md transition-transform hover:scale-105 flex items-center justify-center gap-2 disabled:opacity-60 disabled:hover:scale-100">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>Log in</span>
+          </button>
+          <p class="text-center text-xs text-muted-foreground">
+            Wala pang account?
+            <button type="button" data-switch="signup" class="font-bold text-primary hover:underline">Mag-sign up</button>
+          </p>
+        </form>
+
+        <!-- SIGN UP -->
+        <form id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" class="hidden space-y-4">
+          <div>
+            <label for="signup-name" class="block text-xs font-bold text-foreground mb-1">Buong pangalan</label>
+            <input type="text" id="signup-name" required autocomplete="name" placeholder="Hal. Maria Santos Cruz"
+                   class="w-full bg-background border border-border rounded-xl px-3.5 py-2.5 text-xs focus:bg-white focus:ring-2 focus:ring-primary focus:outline-none">
+          </div>
+          <div>
+            <label for="signup-phone" class="block text-xs font-bold text-foreground mb-1">Mobile number (11 digits)</label>
+            <input type="tel" id="signup-phone" required inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="09XXXXXXXXX"
+                   class="w-full bg-background border border-border rounded-xl px-3.5 py-2.5 text-xs focus:bg-white focus:ring-2 focus:ring-primary focus:outline-none">
+          </div>
+          <div>
+            <label for="signup-email" class="block text-xs font-bold text-foreground mb-1">Email</label>
+            <input type="email" id="signup-email" required autocomplete="email" placeholder="juan@email.com"
+                   class="w-full bg-background border border-border rounded-xl px-3.5 py-2.5 text-xs focus:bg-white focus:ring-2 focus:ring-primary focus:outline-none">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="signup-password" class="block text-xs font-bold text-foreground mb-1">Password</label>
+              <input type="password" id="signup-password" required minlength="8" autocomplete="new-password" placeholder="Hindi bababa sa 8"
+                     class="w-full bg-background border border-border rounded-xl px-3.5 py-2.5 text-xs focus:bg-white focus:ring-2 focus:ring-primary focus:outline-none">
+            </div>
+            <div>
+              <label for="signup-confirm" class="block text-xs font-bold text-foreground mb-1">Ulitin ang password</label>
+              <input type="password" id="signup-confirm" required minlength="8" autocomplete="new-password" placeholder="Ulitin"
+                     class="w-full bg-background border border-border rounded-xl px-3.5 py-2.5 text-xs focus:bg-white focus:ring-2 focus:ring-primary focus:outline-none">
+            </div>
+          </div>
+          <button type="submit" class="w-full rounded-full bg-sun hover:bg-sun-hover text-sun-foreground font-bold py-3 text-xs shadow-md transition-transform hover:scale-105 flex items-center justify-center gap-2 disabled:opacity-60 disabled:hover:scale-100">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>Gumawa ng account</span>
+          </button>
+          <p class="text-center text-xs text-muted-foreground">
+            May account na?
+            <button type="button" data-switch="login" class="font-bold text-primary hover:underline">Mag-log in</button>
+          </p>
+        </form>
+
+        <div class="pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
+          <a href="index.html" class="hover:text-primary font-semibold flex items-center gap-1 transition-colors">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Bumalik sa Website</span>
+          </a>
+          <span class="text-[11px]">Tuloy ang Serbisyo!</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.lucide) window.lucide.createIcons();
+
+    const $ = (id) => document.getElementById(id);
+    const tabs = { login: $('tab-login'), signup: $('tab-signup') };
+    const panels = { login: $('panel-login'), signup: $('panel-signup') };
+    const msg = $('portal-msg');
+    const msgText = msg.querySelector('span');
+
+    const ON = ['bg-white', 'text-primary', 'shadow-sm'];
+    const OFF = ['text-muted-foreground'];
+
+    function showMessage(text, kind) {
+      msg.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'text-red-600', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+      if (kind === 'ok') msg.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+      else msg.classList.add('bg-red-50', 'border-red-200', 'text-red-600');
+      msgText.textContent = text;
+    }
+    function clearMessage() { msg.classList.add('hidden'); }
+
+    function switchTo(name) {
+      clearMessage();
+      for (const key of ['login', 'signup']) {
+        const active = key === name;
+        panels[key].classList.toggle('hidden', !active);
+        tabs[key].setAttribute('aria-selected', String(active));
+        tabs[key].classList.remove(...ON, ...OFF);
+        tabs[key].classList.add(...(active ? ON : OFF));
+      }
+    }
+    tabs.login.addEventListener('click', () => switchTo('login'));
+    tabs.signup.addEventListener('click', () => switchTo('signup'));
+    document.querySelectorAll('[data-switch]').forEach((b) =>
+      b.addEventListener('click', () => switchTo(b.dataset.switch)));
+    switchTo('login');
+
+    // Phone: digits only, exactly 11
+    const phone = $('signup-phone');
+    phone.addEventListener('input', () => {
+      phone.value = phone.value.replace(/\D/g, '').slice(0, 11);
+      phone.setCustomValidity(phone.value.length === 11 || phone.value.length === 0
+        ? '' : 'Ilagay ang eksaktong 11 digits.');
+    });
+
+    function dbReady() {
+      if (window.db) return true;
+      showMessage(
+        window.SUPABASE_CONFIGURED === false
+          ? 'Hindi pa naka-set ang Supabase. I-edit ang supabase-config.js.'
+          : 'Hindi ma-load ang serbisyo. Pakisuri ang internet.', 'error');
+      return false;
+    }
+
+    // LOG IN
+    panels.login.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearMessage();
+      if (!dbReady()) return;
+      const btn = panels.login.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      const { data, error } = await window.db.auth.signInWithPassword({
+        email: $('login-email').value.trim(),
+        password: $('login-password').value
+      });
+      btn.disabled = false;
+      if (error || !data.session) {
+        const unconfirmed = error && /confirm/i.test(error.message);
+        showMessage(unconfirmed
+          ? 'Hindi pa na-confirm ang email mo. Buksan ang link na ipinadala namin sa iyong inbox.'
+          : 'Mali ang email o password. Pakisubukang muli.', 'error');
+        return;
+      }
+      showMessage('Tagumpay ang pag-login. Papunta na sa website...', 'ok');
+      setTimeout(() => { window.location.href = 'index.html'; }, 800);
+    });
+
+    // SIGN UP
+    panels.signup.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearMessage();
+      if (!dbReady()) return;
+      if ($('signup-password').value !== $('signup-confirm').value) {
+        showMessage('Hindi magkapareho ang mga password.', 'error');
+        return;
+      }
+      const btn = panels.signup.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      const { data, error } = await window.db.auth.signUp({
+        email: $('signup-email').value.trim(),
+        password: $('signup-password').value,
+        options: { data: { full_name: $('signup-name').value.trim(), phone: $('signup-phone').value } }
+      });
+      btn.disabled = false;
+      if (error) {
+        showMessage(/registered|exists/i.test(error.message)
+          ? 'May account na gamit ang email na ito. Subukang mag-log in.'
+          : 'Hindi nagawa ang account: ' + error.message, 'error');
+        return;
+      }
+      if (data.session) {
+        showMessage('Nagawa na ang account mo. Papunta na sa website...', 'ok');
+        setTimeout(() => { window.location.href = 'index.html'; }, 800);
+      } else {
+        panels.signup.reset();
+        showMessage('Nagawa na ang account. Tingnan ang iyong email at i-confirm ito bago mag-log in.', 'ok');
+      }
+    });
+  });
+  </script>
+</body>
+</html>
