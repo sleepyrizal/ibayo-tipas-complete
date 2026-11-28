@@ -530,7 +530,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- Copy Hotline Helper ---
+ // --- Copy Hotline Helper ---
   document.querySelectorAll('.copy-hotline').forEach(btn => {
     btn.addEventListener('click', () => {
       const number = btn.getAttribute('data-number');
@@ -541,11 +541,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
-});
 
-const residentLogoutBtn = document.getElementById('resident-logout-btn');
-  if (residentLogoutBtn) {
-    residentLogoutBtn.addEventListener('click', async () => {
+  // --- Resident Logout Button ---
+  document.querySelectorAll('#resident-logout-btn, .resident-logout-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
       sessionStorage.removeItem('residentLoggedIn');
       const db = getDb();
       if (db?.auth?.signOut) {
@@ -553,4 +552,5 @@ const residentLogoutBtn = document.getElementById('resident-logout-btn');
       }
       window.location.replace('residents.html');
     });
-  }
+  });
+});
