@@ -70,6 +70,26 @@ document.addEventListener('DOMContentLoaded', () => {
     window.lucide.createIcons();
   }
 
+  const residentLinks = document.querySelectorAll('a[href="residents.html"]');
+  if (residentLinks.length && window.db) {
+    const updateResidentLinks = (user) => {
+      const name = user
+        ? (user.user_metadata?.full_name?.trim() || user.email || 'My Profile')
+        : 'Resident Login';
+
+      residentLinks.forEach((link) => {
+        link.href = user ? 'profile.html' : 'residents.html';
+        link.setAttribute('aria-label', user ? 'Open user profile' : 'Resident login');
+        const label = link.querySelector('span:last-child');
+        if (label) label.textContent = user ? name : 'Resident Login / Sign up';
+      });
+    };
+
+    window.db.auth.onAuthStateChange((_event, session) => {
+      updateResidentLinks(session?.user || null);
+    });
+  }
+
   const themeToggle = document.getElementById('theme-toggle');
   if (themeToggle) {
     function updateThemeToggle(isDark) {
