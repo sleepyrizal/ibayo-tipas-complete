@@ -1,3 +1,10 @@
+<script>
+  if (!sessionStorage.getItem("isLoggedIn")) {
+    window.location.replace("residents.html");
+  }
+</script>
+
+
 <!DOCTYPE html>
 <html lang="tl" class="h-full scroll-smooth">
 <head>
@@ -125,8 +132,8 @@
       </a>
     </div>
 
-      <!-- Header Actions -->
-      <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Header Actions: Online Request Only -->
+    
         <button class="open-request-modal rounded-full bg-sun hover:bg-sun-hover text-sun-foreground font-bold px-4 py-2 text-xs shadow-sm transition-transform hover:scale-105 flex items-center gap-1.5">
           <i data-lucide="file-plus" class="w-3.5 h-3.5 shrink-0"></i>
           <span>Online Request</span>
@@ -226,13 +233,15 @@
       </a>
     </nav>
 
-    <!-- Mobile Drawer Bottom -->
-    <div class="pt-3 border-t border-border space-y-2">
-      <a href="residents.html" class="w-full text-center py-2.5 rounded-full bg-primary text-primary-foreground font-bold text-xs flex items-center justify-center gap-1.5">
-        <i data-lucide="user-round" class="w-4 h-4"></i>
-        <span>Resident Login / Sign up</span>
-      </a>
-    </div>
+    <div class="p-4 border-t border-border mt-auto">
+    <button id="resident-logout-btn" type="button"
+      class="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 px-3 text-xs transition-colors">
+      <i data-lucide="log-out" class="w-4 h-4"></i>
+      <span>Logout</span>
+    </button>
+  </div>
+
+
   </aside>
 
   <!-- ================= BODY CONTENT WRAPPER WITH LEFT SIDEBAR ================= -->
@@ -361,11 +370,13 @@
           </a>
         </div>
 
-        <a href="residents.html" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-primary text-xs font-bold text-primary-foreground hover:bg-primary-hover transition-colors shadow-xs">
-          <i data-lucide="user-round" class="w-4 h-4"></i>
-          <span>Resident Login / Sign up</span>
-        </a>
+       <button id="resident-logout-btn" type="button"
+        class="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 px-3 text-xs transition-colors">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+        <span>Logout</span>
+      </button>
 
+       
       </div>
 
     </aside>

@@ -148,6 +148,10 @@
             <button type="button" data-switch="signup" class="font-bold text-primary hover:underline">Mag-sign up</button>
           </p>
         </form>
+         <a href="admin.html" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-border bg-white text-xs font-bold text-foreground hover:text-primary hover:bg-secondary transition-colors shadow-xs">
+          <i data-lucide="shield-check" class="w-4 h-4 text-primary"></i>
+          <span>Admin Portal Login</span>
+        </a>
 
         <!-- SIGN UP -->
         <form id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" class="hidden space-y-4">
@@ -188,20 +192,7 @@
           </p>
         </form>
 
-        <div class="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
-          <a href="index.html" class="hover:text-primary font-semibold flex items-center gap-1 transition-colors">
-            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-            <span>Bumalik sa Website</span>
-          </a>
-          <a href="admin.html" class="hover:text-primary font-semibold flex items-center gap-1 transition-colors">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-            <span>Admin Login</span>
-          </a>
-          <span class="text-[11px]">Tuloy ang Serbisyo!</span>
-        </div>
-      </div>
-    </main>
-  </div>
+      
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
@@ -258,6 +249,8 @@
           : 'Hindi ma-load ang serbisyo. Pakisuri ang internet.', 'error');
       return false;
     }
+    
+    sessionStorage.setItem('isLoggedIn', 'true');
 
     // LOG IN
     panels.login.addEventListener('submit', async (e) => {
@@ -282,6 +275,8 @@
       setTimeout(() => { window.location.href = 'index.html'; }, 800);
     });
 
+    sessionStorage.setItem('isLoggedIn', 'true');
+    
     // SIGN UP
     panels.signup.addEventListener('submit', async (e) => {
       e.preventDefault();
