@@ -145,13 +145,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     );
   } else {
     // Already logged in from before? (Supabase remembers the session)
-    const { data } = await window.db.auth.getSession();
-    if (data && data.session) {
-      await enterDashboard(data.session);
-    }
+   const { data } = await window.db.auth.getSession();
+  if (data && data.session && sessionStorage.getItem('adminLoggedIn') === 'true') {
+    await enterDashboard(data.session);
+  } else if (data && data.session) {
+    await window.db.auth.signOut();
+    leaveDashboard();
+  }
   }
 
-  loginForm.addEventListener('submit', async (e) => {
+ loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!window.db) return;
 
@@ -171,16 +174,18 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
 
+    sessionStorage.setItem('adminLoggedIn', 'true');
     await enterDashboard(data.session);
     showToast(`Maligayang pagdating, ${data.session.user.email}!`);
   });
 
-  logoutBtn.addEventListener('click', async () => {
-    if (confirm('Nais mo bang mag-logout mula sa Admin Portal?')) {
-      await window.db.auth.signOut();
-      leaveDashboard();
-    }
-  });
+ logoutBtn.addEventListener('click', async () => {
+  if (confirm('Nais mo bang mag-logout mula sa Admin Portal?')) {
+    sessionStorage.removeItem('adminLoggedIn');
+    await window.db.auth.signOut();
+    leaveDashboard();
+  }
+});
 
   // Auto refresh every 30 seconds so staff see new requests without reloading
   setInterval(() => {

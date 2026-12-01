@@ -530,7 +530,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- Copy Hotline Helper ---
+ // --- Copy Hotline Helper ---
   document.querySelectorAll('.copy-hotline').forEach(btn => {
     btn.addEventListener('click', () => {
       const number = btn.getAttribute('data-number');
@@ -539,6 +539,18 @@ document.addEventListener('DOMContentLoaded', () => {
           showToast(`Kinopya ang numero: ${number}`);
         });
       }
+    });
+  });
+
+  // --- Resident Logout Button ---
+  document.querySelectorAll('#resident-logout-btn, .resident-logout-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      sessionStorage.removeItem('residentLoggedIn');
+      const db = getDb();
+      if (db?.auth?.signOut) {
+        await db.auth.signOut();
+      }
+      window.location.replace('residents.html');
     });
   });
 });
